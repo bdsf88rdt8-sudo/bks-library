@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BK's library</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Young+Serif&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#1f4a55,#0f2a32);--wall2:light-dark(#2c6370,#173d48);--wood:light-dark(#f4efe4,#c4bcab);--edge:light-dark(#fffdf7,#d6cebd);--shade:light-dark(#cfc5b1,#8f8674);--back:light-dark(#ddd4c2,#6f685a);--ink:#1b1a19;--paper:light-dark(#fffaf0,#ece4d3);--brass:#e3b652;--floor:light-dark(#8a5534,#4a2c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:#fff;font:16px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.room{background:radial-gradient(90% 700px at 50% 60px,var(--wall2),transparent);padding:clamp(26px,5vw,52px) max(2.5vw,10px) 0}
+.sign{max-width:640px;margin:auto;text-align:center;padding-inline:8px}
+h1{font:400 clamp(40px,9vw,60px)/1.05 "Young Serif",Georgia,serif;margin:0 0 20px}
+#q{width:100%;height:52px;border:0;border-radius:26px;background:var(--paper);color:var(--ink);padding:0 24px;font-size:16px;box-shadow:0 6px 16px #0005,inset 0 2px 4px #0002}
+#q::placeholder{color:#6a645a;opacity:1}
+.by{margin-inline:-60px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-block:10px 0}
+@media(max-width:800px){.by{margin-inline:0}}
+.by button{min-height:44px;padding:0 4px;color:#e4eef0;text-underline-offset:7px;text-decoration-thickness:3px}
+.by button[aria-pressed=true]{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--brass)}
+#n{margin:2px 0 22px;color:#d3e2e5}
+</style>
+<div class="room">
+<header class="sign">
+<h1>BK's library</h1>
+<input id="q" type="search" placeholder="Try memoir, history, mindset…" aria-label="Search by title, author or tag" autocomplete="off">
+<div class="by"><button id="all">Everything</button><button id="fav">BK’s favorites</button><button id="out">Checked out</button><button id="s-author">By author</button><button id="s-title">By title</button><button id="s-shelf">By color</button><button id="pick">Surprise me</button></div>
+<p id="n" aria-live="polite"></p>
+</header>
+<style>
+#case{max-width:1280px;margin:auto;display:flex;background:var(--wood);border-radius:14px 14px 0 0;padding:14px 7px 0;box-shadow:0 0 0 1px #0003,0 -3px 0 var(--edge),0 24px 50px #0008}
+.bay{flex:1;margin:0 7px;display:flex;flex-direction:column}
+.cell{height:276px;background:linear-gradient(#0005,#0000 34%),linear-gradient(90deg,#0004,#0000 9% 91%,#0004),var(--back);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;position:relative;padding:0 10px}
+.cell.top{height:372px;border-radius:50% 50% 0 0/118px 118px 0 0;background:radial-gradient(75% 200px at 50% 74px,#ffe9b0cc,#ffe9b000),linear-gradient(90deg,#0004,#0000 9% 91%,#0004),var(--back);box-shadow:inset 0 9px 14px #0005}
+.lamp{position:absolute;top:0;left:50%;width:84px;margin-left:-42px}
+.board{height:26px;flex:none;background:linear-gradient(var(--edge),var(--wood) 60%,var(--shade));margin:0 -7px;box-shadow:0 7px 9px -3px #0006;position:relative;z-index:1}
+.bay .board:last-child{height:44px;box-shadow:none}
+.bk{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;text-align:left;line-height:1.05;border-radius:3px 2px 2px 3px;background:linear-gradient(#fff4,#fff0 26%,#0000 70%,#0003),var(--c);box-shadow:0 2px 3px #0005;transition:transform .18s}
+.bk:hover,.bk:focus-visible{transform:translateX(10px);z-index:1}
+.bk b{flex:1;text-wrap:balance;font-size:17px;font-stretch:78%;font-weight:750}
+.bk small{flex:none;max-width:40%;font-size:14px;font-stretch:80%;font-weight:500}
+.f1 b{font-family:"Zilla Slab",Georgia,serif;font-size:18px;font-weight:700}
+.f2 b{font-stretch:88%;font-size:16px;font-weight:850}
+.f3 b{font-stretch:68%;font-size:19px;font-weight:700}
+.f1::before,.f3::before{content:"";position:absolute;inset:0 auto 0 5px;width:3px;background:currentColor;opacity:.45}
+.f1,.f3{padding-left:18px}
+.board i{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:700 13px/18px Archivo,Arial,sans-serif;background:var(--brass);color:#1b1a19;padding:0 10px;border-radius:2px;box-shadow:0 1px 2px #0006}
+.cell.year{height:auto;flex:1 0 auto;min-height:0;padding-top:128px}
+.bk u{flex:none;min-width:24px;text-decoration:none;font:400 21px/1 "Young Serif",Georgia,serif;text-align:center}.bk u+b{flex:1}
+.board .yr{font:400 20px/26px "Young Serif",Georgia,serif;top:0;padding:0 18px}
+#rank{font-weight:700;color:#8a4a12}#rank:empty{display:none}
+.bk em{flex:none;font:700 13px/20px Archivo,Arial,sans-serif;background:var(--brass);color:#1b1a19;padding:0 7px;border-radius:2px;margin-left:-4px;transform:rotate(-3deg)}
+.prop{flex:none;width:88px;display:block;margin:0 0 -1px var(--x);filter:drop-shadow(3px 2px 3px #0005)}
+.favs .bay:last-child .board{height:44px}
+@media(max-width:860px){.favs{flex-direction:column}.favs .bay{flex:none}.favs .bay:not(:last-child) .board:last-child{height:26px}}
+.floor{height:96px;margin:0 calc(max(2.5vw,10px)*-1);background:linear-gradient(#0007,#0000 40%),repeating-linear-gradient(90deg,#0002 0 2px,#0000 2px 128px),var(--floor)}
+.none{max-width:640px;margin:0 auto 20px;text-align:center;font-size:18px}
+</style>
+<p class="none" id="none" hidden>Nothing on the shelf for that one. Try another word, or tap Everything.</p>
+<main id="case"></main>
+<div class="floor"></div>
+</div>
+<style>
+dialog{width:min(720px,calc(100vw - 28px));max-height:90vh;overflow:auto;border:0;padding:0;background:none;color:var(--ink)}
+dialog::backdrop{background:#04161bcc}
+#open{display:grid;grid-template-columns:5fr 6fr;border-radius:8px;border:8px solid var(--c);background:var(--c)}
+#cover{padding:28px 22px;color:var(--t);background:linear-gradient(90deg,#fff2,#0000 12% 90%,#0004);display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:340px}
+#cover h2{font:400 34px/1.08 "Young Serif",Georgia,serif;margin:0;overflow-wrap:break-word}
+#cover p{margin:0;font-size:17px;font-weight:600}
+#page{background:linear-gradient(90deg,#0003,#0000 9%),var(--paper);border-radius:0 4px 4px 0;box-shadow:inset -3px 0 #0001,inset -6px 0 #0001;padding:28px 24px 22px 32px;display:flex;flex-direction:column;gap:18px}
+#page p{margin:0;font-size:18px}
+#tags{display:flex;flex-wrap:wrap;gap:0 14px;margin-bottom:auto}
+#tags button{min-height:36px;padding:0;color:#6b3c12;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b98d4f}
+#slip{border:1px solid #b7a98c;border-radius:4px;background:#fdf6e3;color:#1b1a19;padding:14px 16px}
+#slip h3{display:inline-block;margin:0 0 12px;padding:3px 10px;font:700 17px/1.3 "Zilla Slab",Georgia,serif;color:#b3202c;border:3px double #b3202c;border-radius:4px;transform:rotate(-3deg)}
+#slip p{font-size:16px;border-top:1px solid #a9c3cf;padding:6px 0}
+#note{display:grid;gap:8px}#note textarea{width:100%;height:76px;padding:10px 12px;font:inherit;font-size:16px;color:#1b1a19;background:#fff;border:1px solid #b7a98c;border-radius:4px;resize:none}
+#copy{justify-self:start;min-height:44px;padding:0 18px;border-radius:22px;background:var(--brass);color:#1b1a19;font-weight:650}
+[hidden]{display:none!important}
+.act{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+.act a{background:#1f4a55;color:#fff;text-decoration:none;font-weight:650;border-radius:23px;padding:11px 22px}
+.act button{min-height:44px;padding:0 4px;font-weight:650}
+@media(max-width:560px){#open{grid-template-columns:1fr}#cover{min-height:200px}#cover h2{font-size:30px}#page{border-radius:0 0 4px 4px;padding:22px}}
+dialog[open] #open{animation:o .28s ease-out}@keyframes o{from{transform:perspective(900px) rotateY(-38deg) scale(.8);opacity:0}}
+</style>
+<dialog id="card" aria-labelledby="ct"><div id="open"><div id="cover"><h2 id="ct"></h2><p id="ca"></p></div>
+<div id="page"><p id="rank"></p><p id="cb"></p><div id="tags" aria-label="Tags"></div><div id="slip" hidden></div><div id="note" hidden><label for="msg">Copy this and text it to BK:</label><textarea id="msg" readonly></textarea><button id="copy">Copy message</button></div><div class="act"><a id="find" target="_blank" rel="noopener">Find book</a><button id="ask">Ask to borrow</button><button id="x">Put it back</button></div></div></div></dialog>
+<script>
+{
+// One book per line: title | author | author's last name | spine color | search tags, comma separated | description
+const RAW=`A Very Punchable Face|Colin Jost|Jost|#d42a35|memoir,comedy,snl,funny,saturday night live,showbiz|The Saturday Night Live writer's memoir of Staten Island, comedy and a long run of injuries.
+The Alchemist|Paulo Coelho|Coelho|#c02330|fiction,novel,classic,spiritual,purpose,travel,big ideas,short read|A shepherd crosses the desert after a dream of treasure. A fable about following your own path.
+The Birth of Loud|Ian S. Port|Port|#a81d2c|guitar,rock,invention,rivalry,fender,gibson,music|Leo Fender, Les Paul and the rivalry that made the electric guitar.
+The End of the Myth|Greg Grandin|Grandin|#d93a34|american history,politics,border,frontier,history,big ideas|How the American idea of an endless frontier gave way to the border wall.
+Inside the Apple|Michelle Nevius and James Nevius|Nevius|#d62f3b|american history,architecture,city guide,new york,history|New York City's history told street by street, short chapter by short chapter.
+Crying in H Mart|Michelle Zauner|Zauner|#d8283a|memoir,grief,food,family,korean american,indie rock,mothers,moving,music|The Japanese Breakfast musician on losing her mother and holding on to her through Korean food.
+How Music Got Free|Stephen Witt|Witt|#e8392b|music business,tech,piracy,streaming,mp3,music,showbiz,page-turner|The engineers, executives and factory worker behind the mp3 and the piracy boom.
+Who Is Michael Ovitz?|Michael Ovitz|Ovitz|#c41f35|memoir,hollywood,agents,business,negotiation,leadership,showbiz|The CAA co-founder on building the most powerful agency in Hollywood, and what it cost.
+The Obstacle Is the Way|Ryan Holiday|Holiday|#5e1226|stoicism,philosophy,mindset,resilience,self-improvement,short read|Stoic lessons on turning setbacks into an advantage.
+The Snakehead|Patrick Radden Keefe|Keefe|#7a1f24|true crime,immigration,chinatown,organized crime,journalism,page-turner,new york|A Chinatown smuggling boss, a ship run aground off Queens and the people aboard.
+Killers of the Flower Moon|David Grann|Grann|#451527|true crime,american history,osage,native american,fbi,made into a movie,page-turner,history|The murders of Osage people for their oil money in the 1920s, and the FBI case that followed.
+Genghis Khan and the Making of the Modern World|Jack Weatherford|Weatherford|#a5502c|world history,biography,mongol empire,war,leadership,history|The case for the Mongol Empire as a force that shaped trade, law and ideas.
+All the Shah's Men|Stephen Kinzer|Kinzer|#8d3b2a|iran,cia,middle east,world history,politics,spies,history,page-turner|The 1953 CIA coup that toppled Iran's elected prime minister, and what followed.
+There's Always This Year|Hanif Abdurraqib|Abdurraqib|#a92a33|basketball,nba,lebron,ohio,essays,memoir,sports,moving|Basketball, LeBron and Ohio as a way into home, time and who gets to make it.
+Relentless|Tim S. Grover|Grover|#c22f38|basketball,nba,mindset,michael jordan,kobe,performance,self-improvement,sports,short read|Michael Jordan's trainer on the mindset that separates the good from the unstoppable.
+Cinema Speculation|Quentin Tarantino|Tarantino|#ee6a2c|movies,film,hollywood,1970s,essays,criticism,showbiz|Tarantino on the 1970s movies that formed him, part criticism and part memoir.
+Love Goes to Buildings on Fire|Will Hermes|Hermes|#8c8a90|1970s,punk,hip-hop,disco,salsa,jazz,music,new york|Five years in 1970s New York when punk, hip-hop, disco, salsa and minimalism all took off.
+The Intelligent Investor|Benjamin Graham|Graham|#b3242f|investing,money,finance,classic,stocks|The classic text on value investing and keeping your head when the market doesn't.
+The Cost of These Dreams|Wright Thompson|Thompson|#cf3a38|essays,journalism,profiles,ambition,sports,moving|Long-form profiles of sports greats and the price they paid for greatness.
+How to Survive History|Cody Cassidy|Cassidy|#c13a36|world history,science,disasters,funny,history|How you might actually outlast Pompeii, the Titanic and other famous disasters.
+Football for a Buck|Jeff Pearlman|Pearlman|#b53a4c|football,usfl,trump,business,1980s,sports,page-turner|The wild rise and collapse of the USFL.
+Flash Boys|Michael Lewis|Lewis|#c71a28|wall street,finance,money,tech,stocks,page-turner|A small group of Wall Street insiders takes on high-frequency trading.
+Creativity, Inc.|Ed Catmull with Amy Wallace|Catmull|#a02433|pixar,creativity,leadership,business,management,movies,showbiz|Pixar's co-founder on running a company where creative people do their best work.
+Sapiens|Yuval Noah Harari|Harari|#d9434a|world history,science,anthropology,evolution,big ideas,history|A sweeping history of how humans came to run the planet.
+Living with the Dead|Rock Scully with David Dalton|Scully|#b4552e|memoir,grateful dead,rock,1960s,touring,artist management,drugs,music,showbiz|The Grateful Dead's manager on two decades on the road with the band.
+The Subtle Art of Not Giving a F*ck|Mark Manson|Manson|#ee7623|mindset,philosophy,funny,self-improvement,short read|Blunt advice on choosing fewer, better things to care about.
+Boom Town|Sam Anderson|Anderson|#e5682a|basketball,nba,oklahoma,american history,weather,sports,history|Oklahoma City's strange history, told through land runs, weather and the Thunder.
+Burn Rate|Andy Dunn|Dunn|#d9552b|memoir,startups,business,entrepreneurs,founders,mental health,bipolar|The Bonobos co-founder on building a startup while living with bipolar disorder.
+Talking to Strangers|Malcolm Gladwell|Gladwell|#ec7a35|psychology,communication,society,big ideas|Why we misread people we don't know, and what happens when we do.
+Eleven Rings|Phil Jackson and Hugh Delehanty|Jackson|#f08a24|basketball,nba,coaching,leadership,memoir,michael jordan,kobe,sports,self-improvement|The coach of Jordan's Bulls and Kobe's Lakers on leading stars toward one goal.
+Ballad of the Whiskey Robber|Julian Rubinstein|Rubinstein|#9db24a|true crime,hockey,heist,hungary,funny,page-turner,sports|The true story of a hockey goalie who became Budapest's favorite bank robber.
+How to Think Politically|Graeme Garrard and James Bernard Murphy|Garrard|#f3f1ef|philosophy,politics,political theory,big ideas,short read|Short introductions to thirty of history's major political thinkers.
+The Glory of Their Times|Lawrence S. Ritter|Ritter|#ee6f4e|baseball,mlb,oral history,classic,sports,history|Early baseball in the voices of the men who played it.
+Serving the Servant|Danny Goldberg|Goldberg|#e6c23a|kurt cobain,nirvana,grunge,rock,1990s,artist management,memoir,music,showbiz,moving|Kurt Cobain remembered by Nirvana's manager.
+Switched on Pop|Nate Sloan and Charlie Harding|Sloan|#d8d13f|pop,songwriting,music theory,producing,hits,music|What makes modern pop songs work, one hit at a time.
+All the Worst Humans|Phil Elwood|Elwood|#2a2020|memoir,pr,politics,scandal,washington,page-turner|A PR operative's confession about polishing the images of dictators and tycoons.
+You Never Forget Your First|Alexis Coe|Coe|#f0cb3f|biography,presidents,george washington,american history,founding fathers,funny,history,short read|A sharp, funny biography of George Washington that skips the marble statue.
+Friday Night Lights|H. G. Bissinger|Bissinger|#f1d77c|football,texas,high school,journalism,classic,made into a movie,sports,moving|One season of high school football in Odessa, Texas, and everything riding on it.
+Hit Makers|Derek Thompson|Thompson|#f6d92e|pop culture,marketing,psychology,hits,virality,songwriting,showbiz,music,big ideas|Why some songs, shows and ideas catch on while most disappear.
+The Gods of New York|Jonathan Mahler|Mahler|#f8dc33|1980s,politics,trump,city life,wall street,new york,history|New York in the late 1980s, and the oversized personalities who remade it.
+Who Ate the First Oyster?|Cody Cassidy|Cassidy|#e39a76|world history,science,inventions,funny,history,big ideas,short read|The unnamed people behind history's great firsts.
+Kitchen Confidential|Anthony Bourdain|Bourdain|#e8dda0|memoir,food,restaurants,chefs,funny,cooking,new york,page-turner|Bourdain's raw, funny account of life inside professional kitchens.
+When Hollywood Had a King|Connie Bruck|Bruck|#b98d4f|biography,hollywood,business,agents,mca,lew wasserman,showbiz|How Lew Wasserman and MCA came to rule the entertainment business.
+1929|Andrew Ross Sorkin|Sorkin|#c9a23c|wall street,finance,money,american history,1920s,stocks,economics,history,page-turner|The Wall Street crash through the bankers and politicians at its center.
+Play On|Mick Fleetwood and Anthony Bozza|Fleetwood|#a9a6a8|memoir,fleetwood mac,rock,drums,1970s,music,showbiz|The Fleetwood Mac drummer tells the band's story, chaos included.
+The Autobiography of Gucci Mane|Gucci Mane with Neil Martinez-Belkin|Gucci Mane|#8f7577|memoir,hip-hop,rap,trap,atlanta,prison,music,showbiz,page-turner|The Atlanta trap pioneer on his music, prison time and turnaround.
+Wisdom Takes Work|Ryan Holiday|Holiday|#c9bfa6|stoicism,philosophy,learning,self-improvement,big ideas|The last book in Holiday's series on the Stoic virtues: wisdom as a daily practice.
+Founding Brothers|Joseph J. Ellis|Ellis|#a99c92|american history,founding fathers,presidents,revolution,history|Six episodes that show how personal the founding of America really was.
+Loose Balls|Terry Pluto|Pluto|#efece6|basketball,aba,nba,oral history,1970s,funny,sports,showbiz|The oral history of the ABA: red, white and blue ball, big hair, no rules.
+Cultish|Amanda Montell|Montell|#f3d9c6|language,cults,psychology,society,big ideas|How groups from cults to fitness brands use language to pull people in.
+Alexander Hamilton|Ron Chernow|Chernow|#eccdb0|biography,american history,founding fathers,politics,finance,hamilton musical,history,new york|The full life of the founder who built America's financial system.
+Dreams from My Father|Barack Obama|Obama|#d3cbbd|memoir,presidents,race,family,identity,politics,moving|Obama's early memoir about race, family and the father he barely knew.
+Jewish Pirates of the Caribbean|Edward Kritzler|Kritzler|#a8977e|jewish history,world history,pirates,adventure,caribbean,history|Jews who fled the Inquisition and took to the seas of the New World.
+The Big Payback|Dan Charnas|Charnas|#ece8dc|hip-hop,rap,music business,labels,entrepreneurs,showbiz,music,new york|Forty years of the hip-hop business, from the first party promoters to the moguls.
+The Impossible First|Colin O'Brady|O'Brady|#e6e9ee|memoir,adventure,antarctica,endurance,survival,page-turner|One man's solo trek across Antarctica, hauling his own sled.
+The Splendid and the Vile|Erik Larson|Larson|#26262b|world war ii,churchill,biography,london,world history,history,page-turner|Churchill, his family and London through the first year of the Blitz.
+The Devil in the White City|Erik Larson|Larson|#2b251a|true crime,serial killer,chicago,american history,architecture,page-turner,history|The 1893 Chicago World's Fair, and the serial killer working in its shadow.
+Hustle Harder, Hustle Smarter|Curtis "50 Cent" Jackson|Jackson|#2c2b2e|hip-hop,rap,business,memoir,mindset,entrepreneurs,self-improvement,showbiz|50 Cent on business, discipline and reinventing yourself.
+The Sports Gene|David Epstein|Epstein|#232427|science,genetics,performance,running,training,sports,big ideas|How much of athletic greatness is born, and how much is built.
+The Urge|Carl Erik Fisher|Fisher|#2a2524|addiction,medicine,psychology,memoir,health,big ideas|A psychiatrist in recovery traces the long history of addiction.
+Empire of the Summer Moon|S. C. Gwynne|Gwynne|#38332d|american history,native american,comanche,texas,war,the west,history,page-turner|Quanah Parker and the decades-long war between the Comanches and settlers.
+Greenlights|Matthew McConaughey|McConaughey|#22282a|memoir,hollywood,texas,mindset,funny,self-improvement|Stories and lessons from 35 years of the actor's diaries.
+I Don't Want to Go Home|Nick Corasaniti|Corasaniti|#1f2024|oral history,rock,new jersey,springsteen,live music,venues,music,showbiz|The oral history of the Stone Pony, the Asbury Park club that Springsteen made famous.
+How to Change Your Mind|Michael Pollan|Pollan|#29292d|psychedelics,drugs,science,mental health,health,big ideas|The science and history of psychedelics, with Pollan as his own test subject.
+Empire of Pain|Patrick Radden Keefe|Keefe|#1c1f28|true crime,opioids,business,scandal,family,medicine,drugs,page-turner,history|The Sackler family, OxyContin and how a fortune was made.
+The Friday Afternoon Club|Griffin Dunne|Dunne|#201f23|memoir,hollywood,family,grief,crime,moving,showbiz|A family memoir of Hollywood, literary fame and the murder of the author's sister.
+The Secret Life of Groceries|Benjamin Lorr|Lorr|#1e2230|food,business,supply chain,journalism,big ideas|What it really takes to stock an American supermarket.
+Go Ahead in the Rain|Hanif Abdurraqib|Abdurraqib|#23251f|hip-hop,rap,a tribe called quest,essays,1990s,music,short read,moving|A love letter to A Tribe Called Quest and growing up with their records.
+Enshittification|Cory Doctorow|Doctorow|#1b1b1d|tech,internet,business,social media,politics,big ideas|Why online platforms get worse over time, and what could fix them.
+Hatching Twitter|Nick Bilton|Bilton|#1d2126|tech,startups,twitter,business,social media,founders,page-turner|The friendships and betrayals behind Twitter's founding.
+Liberation Through Hearing|Richard Russell|Russell|#2b2b30|memoir,music business,labels,xl recordings,electronic,producing,a&r,music,showbiz|The head of XL Recordings on rave, running a label and making records.
+Don Kirshner: The Man with the Golden Ear|Rich Podolsky|Podolsky|#25211f|biography,music business,publishing,songwriting,brill building,pop,1960s,showbiz,music|The publisher who built a Brill Building hit factory and changed pop songwriting.
+Only God Can Judge Me|Jeff Pearlman|Pearlman|#1a1a1c|biography,hip-hop,rap,tupac,1990s,music,showbiz|A deeply reported biography of Tupac Shakur.
+Dead Famous|Greg Jenner|Jenner|#1d2d3a|world history,celebrity,fame,pop culture,funny,history,showbiz|A history of celebrity, long before film and television.
+Isaac's Storm|Erik Larson|Larson|#24272e|disasters,weather,texas,american history,page-turner,history|The 1900 Galveston hurricane and the weatherman who didn't see it coming.
+Thunderstruck|Erik Larson|Larson|#2f3d4d|true crime,invention,world history,london,ships,radio,history,page-turner|Marconi's race to invent wireless, and the London murderer it helped catch.
+The Courage to Be Disliked|Ichiro Kishimi and Fumitake Koga|Kishimi|#201a1c|psychology,philosophy,happiness,mindset,self-improvement,big ideas|A dialogue on Adlerian psychology and letting go of other people's approval.
+The Colture Playbook Vol. 1|Ty Baisden and Yoh Phillips|Baisden|#2a1618|music business,artist management,independent artists,entrepreneurs,money,showbiz,self-improvement|A music business guide to building wealth while staying independent.
+No Angel|Jay Dobyns and Nils Johnson-Shelton|Dobyns|#1c1b1d|true crime,memoir,undercover,bikers,hells angels,page-turner|A federal agent's account of going undercover with the Hells Angels.
+It's Not TV|Felix Gillette and John Koblin|Gillette|#1b1c2a|television,hbo,business,media,streaming,showbiz|How HBO rewrote the rules of television, and the fight over its future.
+Why We Love Football|Joe Posnanski|Posnanski|#211c1e|football,nfl,essays,sports|A countdown of one hundred great moments in the game.
+Principles|Ray Dalio|Dalio|#38302f|business,leadership,management,decision making,finance,investing,self-improvement|The Bridgewater founder's rules for making decisions in life and work.
+Dead Wake|Erik Larson|Larson|#3b3a40|world war i,ships,disasters,world history,page-turner,history|The last crossing of the Lusitania.
+The Art Thief|Michael Finkel|Finkel|#26242a|true crime,heist,art,love story,page-turner,short read|A man steals hundreds of masterpieces and keeps them all in his attic.
+The Vapors|David Hill|Hill|#2c3446|true crime,gambling,gangsters,arkansas,american history,page-turner,history|Hot Springs, Arkansas, when it was a gambling capital full of gangsters.
+American Rambler|Isaac Fitzgerald|Fitzgerald|#5d4634|memoir,travel,walking,american history,johnny appleseed,history,moving|A long walk along the trail of Johnny Appleseed, part memoir and part history.
+The Demon of Unrest|Erik Larson|Larson|#3a2228|civil war,american history,lincoln,presidents,war,history|The tense months between Lincoln's election and the first shots at Fort Sumter.
+Undaunted Courage|Stephen E. Ambrose|Ambrose|#5a3a3f|american history,lewis and clark,exploration,the west,jefferson,presidents,adventure,history|Meriwether Lewis, Thomas Jefferson and the expedition west.
+The Boys in the Boat|Daniel James Brown|Brown|#4a3550|rowing,olympics,underdog,1930s,american history,made into a movie,sports,page-turner,moving|Nine working-class rowers from Washington chase gold at the 1936 Berlin Olympics.
+Moguls|Michael Benson and Craig Singer|Benson|#2a1a14|biography,hollywood,movies,film,business,showbiz,history|Nicholas and Joseph Schenck, the brothers who helped invent the movie business.
+The Last Sultan|Robert Greenfield|Greenfield|#22263a|biography,music business,labels,atlantic records,r&b,soul,rock,a&r,music,showbiz|The life of Atlantic Records co-founder Ahmet Ertegun.
+Football: Great Writing About the National Sport|Edited by John Schulian|Schulian|#1d1c1e|football,nfl,essays,journalism,anthology,sports|An anthology of the best writing on football.
+The Nineties|Chuck Klosterman|Klosterman|#ee5f93|1990s,pop culture,essays,society,big ideas,history|What the decade felt like, and why we remember it wrong.
+Human History on Drugs|Sam Kelly|Kelly|#e54a80|drugs,world history,funny,history|Famous figures from history and the substances they were on.
+Music Is History|Questlove|Questlove|#7c4aa8|essays,american history,hip-hop,soul,questlove,the roots,music,history|The Roots drummer reads fifty years of America through its songs.
+Yearbook|Seth Rogen|Rogen|#e066ae|memoir,comedy,funny,essays,hollywood,showbiz,short read|True stories about grandparents, stand-up, summer camp and very strange celebrities.
+Shtetl|Eva Hoffman|Hoffman|#9d3a63|jewish history,world history,poland,holocaust,eastern europe,history,moving|Poles and Jews in the town of Bransk, across centuries and through its destruction.
+Hidden Valley Road|Robert Kolker|Kolker|#5b1f38|mental health,schizophrenia,family,science,medicine,page-turner,moving|A family with twelve children, six diagnosed with schizophrenia, and what they taught science.
+60 Songs That Explain the '90s|Rob Harvilla|Harvilla|#c9c6d6|1990s,pop,rock,hip-hop,essays,funny,podcast,music|The decade in songs, from the host of the podcast of the same name.
+Delivering Happiness|Tony Hsieh|Hsieh|#54589a|business,entrepreneurs,company culture,startups,memoir,self-improvement|The Zappos CEO on building a company around culture and service.
+The Untethered Soul|Michael A. Singer|Singer|#7fb0bf|spiritual,mindfulness,meditation,consciousness,self-improvement,big ideas,short read|A guide to stepping back from the voice in your head.
+Under the Banner of Heaven|Jon Krakauer|Krakauer|#4b6f96|true crime,religion,mormonism,journalism,page-turner|A double murder by fundamentalist brothers, and the history of the faith around it.
+President Garfield|C. W. Goodyear|Goodyear|#8293a8|biography,presidents,american history,politics,history|From log cabin to the White House, and a presidency cut short.
+Life After Power|Jared Cohen|Cohen|#3b82ad|presidents,american history,leadership,biography,politics,history|Seven presidents and what they did once the job was over.
+Pardon My Book|Big Cat and PFT Commenter|Big Cat|#4b4a55|podcast,funny,football,barstool,sports|Ten years of the best and worst in sports, from the Pardon My Take hosts.
+Money|Jacob Goldstein|Goldstein|#1f6b4c|money,economics,finance,world history,big ideas,history,short read|The true story of something we all agreed to make up.
+The Match|Mark Frost|Frost|#4d7f4a|golf,ben hogan,american history,1950s,rivalry,sports,short read|A 1956 bet at Cypress Point: Hogan and Nelson against two amateurs.
+The Lost City of Z|David Grann|Grann|#3f6b45|adventure,exploration,amazon,survival,mystery,made into a movie,world history,history,page-turner|Explorer Percy Fawcett vanished in the Amazon in 1925. Grann goes looking for answers.
+Where Are Your Boys Tonight?|Chris Payne|Payne|#1c4a45|oral history,emo,pop punk,rock,2000s,music,showbiz|The oral history of emo's mainstream explosion.
+Collision Low Crossers|Nicholas Dawidoff|Dawidoff|#2b4a3a|football,nfl,coaching,journalism,jets,sports|A year inside the New York Jets with the coaches who live for the game.
+Cue the Sun!|Emily Nussbaum|Nussbaum|#2fb98b|television,reality tv,pop culture,media,showbiz|The invention of reality TV, from its radio roots to The Apprentice.
+Accidental Presidents|Jared Cohen|Cohen|#1f4a70|presidents,american history,politics,biography,history|Eight vice presidents who took over when a president died.
+The Book of Charlie|David Von Drehle|Von Drehle|#4f8fb8|biography,wisdom,stoicism,aging,american history,happiness,resilience,moving,short read|Life lessons from the author's neighbor, who lived to 109.
+One Shot at Forever|Chris Ballard|Ballard|#26295a|baseball,high school,underdog,illinois,1970s,coaching,sports,page-turner,moving|A tiny Illinois high school, an unlikely coach and the 1971 state baseball tournament.
+Rubicon|Steven Saylor|Saylor|#1f3478|fiction,novel,mystery,rome,historical fiction,ancient history,page-turner|A murder mystery set in Rome as Caesar marches on the city. Fiction.
+Bullshit Jobs|David Graeber|Graeber|#3f66b5|work,society,economics,philosophy,big ideas|Why so many people suspect their own work doesn't need doing.
+The Wager|David Grann|Grann|#3f6076|true crime,ships,survival,adventure,world history,page-turner,history|A shipwreck, a mutiny and two sets of survivors telling different stories.
+Bill Graham Presents|Bill Graham and Robert Greenfield|Graham|#3c5a68|memoir,oral history,rock,live music,concert promoter,1960s,music business,music,showbiz|The promoter behind the Fillmore, in his own words and those of people who knew him.
+Make Your Bed|Admiral William H. McRaven|McRaven|#1d2f62|military,navy seals,mindset,habits,self-improvement,short read|Ten lessons from Navy SEAL training, in one sitting.
+Think and Grow Rich|Napoleon Hill|Hill|#22408f|money,mindset,classic,success,self-improvement|The 1937 self-help classic on ambition and belief.
+They Can't Kill Us Until They Kill Us|Hanif Abdurraqib|Abdurraqib|#28489e|essays,race,grief,criticism,pop,hip-hop,rock,music,moving|Essays on music, race and grief, from Springsteen to Carly Rae Jepsen.
+Blink|Malcolm Gladwell|Gladwell|#7cc0d8|psychology,decision making,science,big ideas,short read|When to trust a snap judgment, and when it fools you.
+Nexus|Yuval Noah Harari|Harari|#3a4f9a|ai,tech,world history,society,politics,history,big ideas|A history of information networks, from the Stone Age to AI.
+Vincent and Theo|Deborah Heiligman|Heiligman|#5a6cb0|biography,art,family,van gogh,young adult,moving|The Van Gogh brothers, told through their letters and devotion to each other.
+Key Changes|Howie Singer and Bill Rosenblatt|Singer|#14636b|music business,tech,streaming,labels,showbiz,music|Ten times technology transformed the music industry.
+Facing the Mountain|Daniel James Brown|Brown|#2a6fb5|world war ii,american history,japanese american,war,history,moving|Japanese American soldiers in World War II, and the families held in camps at home.
+You² (You Squared)|Price Pritchett|Pritchett|#aaa59c|mindset,success,performance,self-improvement,short read|A very short push to stop inching forward and go for a quantum leap instead.
+The Psychology of Money|Morgan Housel|Housel|#d5d8d6|money,investing,finance,psychology,habits,self-improvement,short read|Short lessons on why behavior matters more than math with money.
+A Little History of the World|E. H. Gombrich|Gombrich|#dcdad4|world history,classic,family friendly,history|All of human history in brief, warm chapters first written for young readers.
+The Score Takes Care of Itself|Bill Walsh with Steve Jamison and Craig Walsh|Walsh|#f2ede8|football,nfl,coaching,leadership,management,49ers,self-improvement,sports|The 49ers coach on leadership and getting the details right.
+SPQR|Mary Beard|Beard|#dfeae6|rome,ancient history,world history,history|How Rome grew from a village to an empire, and how its people saw themselves.
+Those Guys Have All the Fun|James Andrew Miller and Tom Shales|Miller|#f0e3d8|oral history,espn,television,media,business,sports,showbiz|The oral history of ESPN, egos and all.
+How to Become Famous|Cass R. Sunstein|Sunstein|#f7f6f4|fame,psychology,luck,pop culture,the beatles,showbiz,big ideas|Why some talents become icons and others are forgotten. Luck plays a big part.
+The Last Kings of Hollywood|Paul Fischer|Fischer|#faf6f3|movies,film,hollywood,1970s,spielberg,coppola,george lucas,showbiz|Coppola, Lucas, Spielberg and the battle for American cinema.
+The Gatekeepers|Chris Whipple|Whipple|#e3d5d3|presidents,politics,leadership,white house,american history,history|How White House chiefs of staff make or break a presidency.
+New Yorkers|Craig Taylor|Taylor|#e4d8d8|oral history,city life,interviews,new york|The city in the words of the people who live there.
+Revenge of the Tipping Point|Malcolm Gladwell|Gladwell|#f6f2f2|psychology,society,virality,big ideas|Gladwell returns to social epidemics, this time to the darker side.
+Four Thousand Weeks|Oliver Burkeman|Burkeman|#f3efea|time management,productivity,philosophy,mindfulness,big ideas,self-improvement|Time management for people who accept they won't get to everything.
+Live from New York|James Andrew Miller and Tom Shales|Miller|#efe6dc|oral history,snl,saturday night live,comedy,television,funny,showbiz,new york|The uncensored oral history of Saturday Night Live.
+Dilla Time|Dan Charnas|Charnas|#f4f6f8|biography,hip-hop,producing,beats,detroit,music theory,j dilla,music,moving|The life of J Dilla and how he changed the feel of rhythm itself.
+Sapien Ethics|Mark F. Godwin|Godwin|#dedcd8|stoicism,philosophy,ethics,science,big ideas,short read|Stoic ideas set beside modern science, as a guide to living better.
+The Brand Flip|Marty Neumeier|Neumeier|#e9e8ea|branding,marketing,business,design,self-improvement,short read|How customers took control of brands, and how to work with that.
+Every Song Ever|Ben Ratliff|Ratliff|#efeeec|listening,essays,criticism,streaming,music|Twenty ways to listen now that every song is within reach.
+How Music Works|John Powell|Powell|#e2dad8|music theory,science,sound,music|The science of notes, scales and harmony, in plain language.
+Dopamine Nation|Anna Lembke, MD|Lembke|#f2e5dc|addiction,psychology,habits,health,mental health,big ideas,self-improvement|A psychiatrist on finding balance in a world built for overindulgence.
+The Obesity Code|Jason Fung|Fung|#ece6de|health,medicine,nutrition,science,big ideas|A doctor's argument that hormones, more than calories, drive weight gain.
+Be on That Hill|Seth Wickersham|Wickersham|#fbfafa|football,nfl,essays,journalism,profiles,sports|Collected sports profiles and investigations from the ESPN writer.
+Major Labels|Kelefa Sanneh|Sanneh|#f7f1ef|pop,rock,hip-hop,country,r&b,punk,dance,criticism,music,showbiz|Fifty years of popular music through seven genres.
+The Power Broker|Robert A. Caro|Caro|#f8f3ee|biography,politics,american history,city planning,robert moses,classic,new york,history|Robert Moses, and how one unelected man shaped New York.`;
+// Yearly top tens, in ranked order. Titles must match the list above.
+const FAV={
+2026:['The Book of Charlie','Hidden Valley Road','The Snakehead','The Match','Dead Wake','Facing the Mountain','Be on That Hill','Collision Low Crossers','American Rambler','One Shot at Forever'],
+2025:['The Cost of These Dreams','Vincent and Theo','The Courage to Be Disliked','Thunderstruck','The Obstacle Is the Way','The Art Thief','The Lost City of Z','Greenlights','The Friday Afternoon Club','The Secret Life of Groceries'],
+2024:['Burn Rate','Under the Banner of Heaven','Nexus','The Power Broker','New Yorkers','Who Ate the First Oyster?',"All the Shah's Men",'Don Kirshner: The Man with the Golden Ear','Cinema Speculation','The Gatekeepers']};
+const YEARS=Object.keys(FAV).sort().reverse();
+// Loans. now: who has it ('' if BK isn't sure), or leave now out once it's back. past: earlier borrowers, oldest first.
+// Example: 'The Wager':{now:'Sam R.',past:['Alex T.']}
+const LOANS={
+'Burn Rate':{now:''},
+'Nexus':{now:''},
+"All the Shah's Men":{now:''},
+'Thunderstruck':{now:''},
+'The Lost City of Z':{now:''},
+'The Book of Charlie':{now:''},
+'The Snakehead':{now:''},
+'The Match':{now:''},
+'Collision Low Crossers':{now:''},
+'1929':{now:''}
+};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=s=>s.replace(/^(The|A|An) /,'').replace(/^60 /,'Sixty ').replace(/^1929$/,'Nineteen twenty nine').toLowerCase().replace(/[^a-z0-9 ]/g,'');
+const plain=s=>' '+s.toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9&²]+/g,' ').trim();
+const B=RAW.split('\n').map((l,i)=>{const [t,a,l2,c,g0,d]=l.split('|');const y=YEARS.find(y=>FAV[y].includes(t)),g=g0+(y?',bk’s favorites,favorite '+y:'');const v=[1,3,5].map(k=>parseInt(c.substr(k,2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);const L=.2126*v[0]+.7152*v[1]+.0722*v[2];
+  const o=LOANS[t]||{};return{t,y,o,out:'now' in o,rank:y&&FAV[y].indexOf(t)+1,s:t.replace(/(: | \(| and the Making).*/,''),a,l:l2,c,g:g.split(','),d,i,h:38+i*5%7,w:85+i*7%12,x:i*5%4,k:key(t),find:plain([t,a,g,'now' in o?'checked out '+o.now:''].join(' ')),ink:L>.19?'#1b1a19':'#fff'}});
+const P=['<svg class="prop" viewBox="0 0 92 120"><g fill="none" stroke="#2f6b3f" stroke-width="4"><path d="M46 78C44 50 30 36 14 34M46 78C48 44 62 28 80 28M46 78C46 48 46 30 44 12M46 78C36 62 22 60 8 64M46 78C58 60 72 58 86 62"/></g><g fill="#4c9a5b"><ellipse cx="14" cy="33" rx="13" ry="8" transform="rotate(18 14 33)"/><ellipse cx="79" cy="28" rx="13" ry="8" transform="rotate(-22 79 28)"/><ellipse cx="44" cy="13" rx="8" ry="13"/><ellipse cx="11" cy="63" rx="11" ry="7"/><ellipse cx="81" cy="61" rx="11" ry="7"/></g><g fill="#6fb877"><ellipse cx="29" cy="45" rx="11" ry="7" transform="rotate(35 29 45)"/><ellipse cx="62" cy="42" rx="11" ry="7" transform="rotate(-40 62 42)"/></g><path d="M22 76h48l-6 44H28z" fill="#c8643c"/><path d="M54 76h16l-6 44H50z" fill="#a34c2b"/><path d="M19 72h54v11H19z" fill="#dc7a4f"/></svg>',
+'<svg class="prop" viewBox="0 0 92 120"><path d="M4 34h78v86H4z" fill="#d8443a"/><path d="M4 34h78v6H4z" fill="#ee6b5c"/><circle cx="43" cy="78" r="26" fill="#ffd97a"/><circle cx="52" cy="66" r="33" fill="#18171a" transform="translate(4 -24)"/><circle cx="56" cy="42" r="24" fill="none" stroke="#3b393f" stroke-width="2"/><circle cx="56" cy="42" r="17" fill="none" stroke="#3b393f" stroke-width="2"/><circle cx="56" cy="42" r="10" fill="#e3b652"/><circle cx="56" cy="42" r="2" fill="#18171a"/><path d="M4 58h78v62H4z" fill="#d8443a"/><path d="M4 58h78v4H4z" fill="#a92f28"/><circle cx="43" cy="92" r="19" fill="#ffd97a"/><path d="M24 92h38" stroke="#d8443a" stroke-width="5"/></svg>',
+'<svg class="prop" viewBox="0 0 92 120"><path d="M20 112h52v8H20z" fill="#5a3520"/><path d="M42 94h8v20h-8z" fill="#7a4a2c"/><path d="M46 16a39 39 0 1 1-32 62" fill="none" stroke="#b98a36" stroke-width="5"/><circle cx="46" cy="55" r="33" fill="#3f8fb0"/><path d="M24 34c10-10 22-10 26-4s-6 8-6 14-10 4-12 10-10-2-14-4c0-6 2-12 6-16zM52 52c8-6 20-2 24 4-1 12-8 22-16 26-6-4-4-10-8-14s-4-12 0-16z" fill="#e2c376"/><path d="M62 26a33 33 0 0 1-26 60 33 33 0 0 0 43-31 33 33 0 0 0-17-29z" fill="#0003"/></svg>',
+'<svg class="prop" viewBox="0 0 92 120"><path d="M24 108h44v12H24z" fill="#5a3520"/><path d="M24 108h44v4H24z" fill="#8a5534"/><ellipse cx="46" cy="82" rx="39" ry="25" fill="#8b4526"/><path d="M7 82c10-32 68-32 78 0-14-18-64-18-78 0z" fill="#ab5c37"/><path d="M19 66c5 9 5 23 0 32M73 66c-5 9-5 23 0 32" stroke="#fff6e6" stroke-width="5" fill="none"/><path d="M32 74h28M36 69v10M42 69v10M48 69v10M54 69v10" stroke="#fff6e6" stroke-width="3"/></svg>'];
+const LAMP='<svg class="lamp" viewBox="0 0 84 74" aria-hidden="true"><path d="M42 0v34" stroke="#3a3228" stroke-width="3"/><path d="M36 32h12v8H36z" fill="#9c7528"/><path d="M42 36c22 0 36 12 38 28H4c2-16 16-28 38-28z" fill="#e3b652"/><path d="M42 36c22 0 36 12 38 28H58c0-14-6-24-16-28z" fill="#b98a36"/><ellipse cx="42" cy="64" rx="38" ry="5" fill="#fff3c9"/></svg>';
+let fav=location.hash==='#favorites',outs=false,sort='author',q='',shown=[],wide=0;
+const spine=(b,n)=>`<button class="bk f${b.i%4}" data-i="${b.i}" aria-label="${n?'Number '+n+': ':''}${esc(b.t)} by ${esc(b.a)}${b.out?', checked out':''}" style="--c:${b.c};color:${b.ink};width:${b.w}%;height:${b.h}px;margin-left:${b.x}%">${n?`<u>${n}</u>`:''}<b>${esc(b.s)}</b><small>${esc(b.l)}</small>${b.out?'<em>Out</em>':''}</button>`;
+function press(){
+  $('fav').setAttribute('aria-pressed',fav);$('out').setAttribute('aria-pressed',outs);$('all').setAttribute('aria-pressed',!fav&&!outs&&!q.trim());
+  ['author','title','shelf'].forEach(s=>$('s-'+s).setAttribute('aria-pressed',!fav&&s===sort));
+}
+function drawFav(){
+  $('case').className='favs';shown=B.filter(b=>b.y);
+  $('case').innerHTML=YEARS.map(y=>`<div class="bay"><div class="cell top year">${LAMP}${FAV[y].map((t,i)=>spine(B.find(b=>b.t===t),i+1)).join('')}</div><div class="board"><i class="yr">${y}</i></div></div>`).join('');
+  $('none').hidden=true;$('pick').disabled=false;$('n').textContent='BK’s top 10 books of each year.';press();
+}
+function draw(){
+  if(fav)return drawFav();
+  $('case').className='';
+  const words=plain(q).replace('mind set','mindset').trim().split(' ').filter(Boolean);
+  shown=B.filter(b=>(!outs||b.out)&&words.every(w=>b.find.includes(' '+w)));
+  const byT=(a,b)=>a.k.localeCompare(b.k);
+  if(sort==='title')shown.sort(byT);
+  if(sort==='author')shown.sort((a,b)=>a.l.localeCompare(b.l)||a.a.localeCompare(b.a)||byT(a,b));
+  const W=$('case').clientWidth-14,n=W<640?1:W<1000?2:3,rows=[];
+  // six books to a stack; every fourth stack is shorter, with an object on top
+  for(let i=0;i<shown.length;){const m=rows.length%4===1?3:6;rows.push(shown.slice(i,i+m));i+=m}
+  const per=Math.max(2,Math.ceil(rows.length/n)),first=b=>(sort==='title'?b.k:b.l)[0].toUpperCase();let html='',p=0;
+  for(let c=0;c<n;c++){html+='<div class="bay">';for(let k=0;k<per;k++){const row=rows[c*per+k]||[],m=row.length;
+    const A=m&&first(row[0]),Z=m&&first(row[m-1]),lab=m&&sort!=='shelf'?`<i>${A===Z?A:A+' – '+Z}</i>`:'';
+    html+=`<div class="cell${k?'':' top'}">${k?'':LAMP}${m<4&&(k||!m)?P[p%P.length].replace('<svg','<svg aria-hidden="true" style="--x:'+[52,12,34,20][p++%4]+'%"'):''}${row.map(b=>spine(b)).join('')}</div><div class="board">${lab}</div>`}html+='</div>'}
+  $('case').innerHTML=html;
+  $('none').textContent=outs?'Every book is home right now.':'Nothing on the shelf for that one. Try another word, or tap Everything.';$('none').hidden=!!shown.length;$('pick').disabled=!shown.length;
+  $('n').textContent=outs?shown.length+(shown.length===1?' book is':' books are')+' out with friends.':q.trim()?shown.length+(shown.length===1?' book':' books')+' for “'+q.trim()+'”':shown.length+' books. Tap one to take it off the shelf.';
+  press();
+}
+function open(b){
+  $('open').style.cssText=`--c:${b.c};--t:${b.ink}`;
+  $('ct').textContent=b.t;$('ca').textContent=b.a;$('cb').textContent=b.d;$('rank').textContent=b.y?'BK’s No. '+b.rank+' of '+b.y:'';
+  $('tags').innerHTML=b.g.map(t=>`<button>${esc(t)}</button>`).join('');
+  $('find').href='https://www.ebay.com/sch/267/i.html?_nkw='+encodeURIComponent(b.s+' '+b.a.replace(/^Edited by /,'').split(/ and | with /)[0]);
+  const past=b.o.past||[],row=(k,v)=>`<p><b>${k}</b> ${esc(v)}</p>`;
+  $('slip').hidden=!b.out&&!past.length;
+  $('slip').innerHTML=(b.out?'<h3>Checked out</h3>'+(b.o.now?row('Now with',b.o.now):row('Now with','A mystery reader. If it’s you, tell BK!')):'<h3>Library card</h3>')+(past.length?row('Borrowed before by',past.join(', ')):'');
+  $('note').hidden=true;$('copy').textContent='Copy message';
+  $('ask').textContent=b.out?'Ask for it next':'Ask to borrow';
+  $('msg').value=b.out?`Hey BK, can I borrow “${b.t}” when it’s back?`:`Hey BK, can I borrow “${b.t}”?`;
+  if(!$('card').open)$('card').showModal();
+}
+function look(s){fav=outs=false;q=s;$('q').value=s;draw()}
+$('q').oninput=e=>{fav=outs=false;q=e.target.value;draw()};
+$('out').onclick=()=>{outs=true;fav=false;q=$('q').value='';draw()};
+$('ask').onclick=()=>{$('note').hidden=!$('note').hidden;if(!$('note').hidden)$('note').scrollIntoView({block:'nearest'})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copy').textContent='Copied'}catch{$('msg').focus();$('msg').select();$('copy').textContent='Selected. Now copy it'}};
+$('fav').onclick=()=>{outs=false;fav=true;q=$('q').value='';draw()};
+addEventListener('hashchange',()=>{if(location.hash==='#favorites')$('fav').click()});
+$('all').onclick=()=>look('');
+['author','title','shelf'].forEach(s=>$('s-'+s).onclick=()=>{fav=false;sort=s;draw()});
+$('case').onclick=e=>{const b=e.target.closest('.bk');if(b)open(B[b.dataset.i])};
+$('pick').onclick=()=>open(shown[Math.floor(Math.random()*shown.length)]);
+$('x').onclick=()=>$('card').close();
+$('tags').onclick=e=>{const b=e.target.closest('button');if(b){$('card').close();b.textContent.includes('favorite')?$('fav').click():look(b.textContent);scrollTo(0,0)}};
+$('card').onclick=e=>{if(e.target===$('card'))$('card').close()};
+const ro=new ResizeObserver(()=>{const w=$('case').clientWidth;if(w!==wide){wide=w;draw()}});
+const hot=window.claude?.hot,start=d=>{if(d?.sort){fav=!!d.fav;outs=!!d.outs;sort=d.sort;q=d.q||'';$('q').value=q}draw();wide=$('case').clientWidth;ro.observe($('case'))};
+hot?.snapshot?.(()=>({sort,q,fav,outs}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
