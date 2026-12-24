@@ -279,20 +279,37 @@ const LOANS={
 'The Snakehead':{now:''},
 'The Match':{now:''},
 'Collision Low Crossers':{now:''},
-'1929':{now:''}
+'1929':{now:''},
+// lost: BK owned it but doesn't know where it went. Delete the line once it turns up.
+'Atomic Habits':{lost:true},
+'Outliers':{lost:true},
+'The Tipping Point':{lost:true},
+'Freakonomics':{lost:true},
+'Shoe Dog':{lost:true},
+'Steve Jobs':{lost:true},
+'Unbroken':{lost:true},
+'The Power of Habit':{lost:true},
+'Made to Stick':{lost:true},
+'Bad Blood':{lost:true},
+'The Big Short':{lost:true},
+'Cowboys and Indies':{lost:true},
+'Ta-Ra-Ra-Boom-De-Ay':{lost:true},
+'The Operator':{lost:true},
+'That Will Never Work':{lost:true},
+'The Ride of a Lifetime':{lost:true}
 };
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const key=s=>s.replace(/^(The|A|An) /,'').replace(/^60 /,'Sixty ').replace(/^1929$/,'Nineteen twenty nine').toLowerCase().replace(/[^a-z0-9 ]/g,'');
 const plain=s=>' '+s.toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9&²]+/g,' ').trim();
 const B=RAW.split('\n').map((l,i)=>{const [t,a,l2,c,g0,d]=l.split('|');const y=YEARS.find(y=>FAV[y].includes(t)),g=g0+(y?',bk’s favorites,favorite '+y:'');const v=[1,3,5].map(k=>parseInt(c.substr(k,2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);const L=.2126*v[0]+.7152*v[1]+.0722*v[2];
-  const o=LOANS[t]||{};return{t,y,o,out:'now' in o,rank:y&&FAV[y].indexOf(t)+1,s:t.replace(/(: | \(| and the Making).*/,''),a,l:l2,c,g:g.split(','),d,i,h:41+i*5%4,w:85+i*7%12,x:i*5%4,k:key(t),find:plain([t,a,g,'now' in o?'checked out '+o.now:''].join(' ')),ink:L>.19?'#1b1a19':'#fff'}});
+  const o=LOANS[t]||{};return{t,y,o,out:'now' in o,lost:!!o.lost,rank:y&&FAV[y].indexOf(t)+1,s:t.replace(/(: | \(| and the Making).*/,''),a,l:l2,c,g:g.split(','),d,i,h:41+i*5%4,w:85+i*7%12,x:i*5%4,k:key(t),find:plain([t,a,g,'now' in o?'checked out '+o.now:o.lost?'missing':''].join(' ')),ink:L>.19?'#1b1a19':'#fff'}});
 const P=['<svg class="prop" viewBox="0 0 92 120"><g fill="none" stroke="#2f6b3f" stroke-width="4"><path d="M46 78C44 50 30 36 14 34M46 78C48 44 62 28 80 28M46 78C46 48 46 30 44 12M46 78C36 62 22 60 8 64M46 78C58 60 72 58 86 62"/></g><g fill="#4c9a5b"><ellipse cx="14" cy="33" rx="13" ry="8" transform="rotate(18 14 33)"/><ellipse cx="79" cy="28" rx="13" ry="8" transform="rotate(-22 79 28)"/><ellipse cx="44" cy="13" rx="8" ry="13"/><ellipse cx="11" cy="63" rx="11" ry="7"/><ellipse cx="81" cy="61" rx="11" ry="7"/></g><g fill="#6fb877"><ellipse cx="29" cy="45" rx="11" ry="7" transform="rotate(35 29 45)"/><ellipse cx="62" cy="42" rx="11" ry="7" transform="rotate(-40 62 42)"/></g><path d="M22 76h48l-6 44H28z" fill="#c8643c"/><path d="M54 76h16l-6 44H50z" fill="#a34c2b"/><path d="M19 72h54v11H19z" fill="#dc7a4f"/></svg>',
 '<svg class="prop" viewBox="0 0 92 120"><path d="M4 34h78v86H4z" fill="#d8443a"/><path d="M4 34h78v6H4z" fill="#ee6b5c"/><circle cx="43" cy="78" r="26" fill="#ffd97a"/><circle cx="52" cy="66" r="33" fill="#18171a" transform="translate(4 -24)"/><circle cx="56" cy="42" r="24" fill="none" stroke="#3b393f" stroke-width="2"/><circle cx="56" cy="42" r="17" fill="none" stroke="#3b393f" stroke-width="2"/><circle cx="56" cy="42" r="10" fill="#e3b652"/><circle cx="56" cy="42" r="2" fill="#18171a"/><path d="M4 58h78v62H4z" fill="#d8443a"/><path d="M4 58h78v4H4z" fill="#a92f28"/><circle cx="43" cy="92" r="19" fill="#ffd97a"/><path d="M24 92h38" stroke="#d8443a" stroke-width="5"/></svg>',
 '<svg class="prop" viewBox="0 0 92 120"><path d="M20 112h52v8H20z" fill="#5a3520"/><path d="M42 94h8v20h-8z" fill="#7a4a2c"/><path d="M46 16a39 39 0 1 1-32 62" fill="none" stroke="#b98a36" stroke-width="5"/><circle cx="46" cy="55" r="33" fill="#3f8fb0"/><path d="M24 34c10-10 22-10 26-4s-6 8-6 14-10 4-12 10-10-2-14-4c0-6 2-12 6-16zM52 52c8-6 20-2 24 4-1 12-8 22-16 26-6-4-4-10-8-14s-4-12 0-16z" fill="#e2c376"/><path d="M62 26a33 33 0 0 1-26 60 33 33 0 0 0 43-31 33 33 0 0 0-17-29z" fill="#0003"/></svg>',
 '<svg class="prop" viewBox="0 0 92 120"><path d="M24 108h44v12H24z" fill="#5a3520"/><path d="M24 108h44v4H24z" fill="#8a5534"/><ellipse cx="46" cy="82" rx="39" ry="25" fill="#8b4526"/><path d="M7 82c10-32 68-32 78 0-14-18-64-18-78 0z" fill="#ab5c37"/><path d="M19 66c5 9 5 23 0 32M73 66c-5 9-5 23 0 32" stroke="#fff6e6" stroke-width="5" fill="none"/><path d="M32 74h28M36 69v10M42 69v10M48 69v10M54 69v10" stroke="#fff6e6" stroke-width="3"/></svg>'];
 const LAMP='<svg class="lamp" viewBox="0 0 84 74" aria-hidden="true"><path d="M42 0v34" stroke="#3a3228" stroke-width="3"/><path d="M36 32h12v8H36z" fill="#9c7528"/><path d="M42 36c22 0 36 12 38 28H4c2-16 16-28 38-28z" fill="#e3b652"/><path d="M42 36c22 0 36 12 38 28H58c0-14-6-24-16-28z" fill="#b98a36"/><ellipse cx="42" cy="64" rx="38" ry="5" fill="#fff3c9"/></svg>';
 let fav=location.hash==='#favorites',outs=false,sort='author',q='',shown=[],wide=0;
-const spine=(b,n)=>`<button class="bk f${b.i%4}" data-i="${b.i}" aria-label="${n?'Number '+n+': ':''}${esc(b.t)} by ${esc(b.a)}${b.out?', checked out':''}" style="--c:${b.c};color:${b.ink};width:${b.w}%;height:${b.h}px;margin-left:${b.x}%">${n?`<u>${n}</u>`:''}<b>${esc(b.s)}</b><small>${esc(b.l)}</small>${b.out?'<em>Out</em>':''}</button>`;
+const spine=(b,n)=>`<button class="bk f${b.i%4}" data-i="${b.i}" aria-label="${n?'Number '+n+': ':''}${esc(b.t)} by ${esc(b.a)}${b.out?', checked out':b.lost?', missing':''}" style="--c:${b.c};color:${b.ink};width:${b.w}%;height:${b.h}px;margin-left:${b.x}%">${n?`<u>${n}</u>`:''}<b>${esc(b.s)}</b><small>${esc(b.l)}</small>${b.out?'<em>Out</em>':b.lost?'<em>Missing</em>':''}</button>`;
 function press(){
   $('fav').setAttribute('aria-pressed',fav);$('out').setAttribute('aria-pressed',outs);$('all').setAttribute('aria-pressed',!fav&&!outs&&!q.trim());
   ['author','title','shelf'].forEach(s=>$('s-'+s).setAttribute('aria-pressed',!fav&&s===sort));
@@ -306,7 +323,7 @@ function draw(){
   if(fav)return drawFav();
   $('case').className='';
   const words=plain(q).replace('mind set','mindset').trim().split(' ').filter(Boolean);
-  shown=B.filter(b=>(!outs||b.out)&&words.every(w=>b.find.includes(' '+w)));
+  shown=B.filter(b=>(!outs||b.out||b.lost)&&words.every(w=>b.find.includes(' '+w)));
   const byT=(a,b)=>a.k.localeCompare(b.k);
   if(sort==='title')shown.sort(byT);
   if(sort==='author')shown.sort((a,b)=>a.l.localeCompare(b.l)||a.a.localeCompare(b.a)||byT(a,b));
@@ -319,7 +336,7 @@ function draw(){
     html+=`<div class="cell${k?'':' top'}">${k?'':LAMP}${m<4&&(k||!m)?P[p%P.length].replace('<svg','<svg aria-hidden="true" style="--x:'+[52,12,34,20][p++%4]+'%"'):''}${row.map(b=>spine(b)).join('')}</div><div class="board">${lab}</div>`}html+='</div>'}
   $('case').innerHTML=html;
   $('none').textContent=outs?'Every book is home right now.':'Nothing on the shelf for that one. Try another word, or tap Everything.';$('none').hidden=!!shown.length;$('pick').disabled=!shown.length;
-  $('n').textContent=outs?shown.length+(shown.length===1?' book is':' books are')+' out with friends.':q.trim()?shown.length+(shown.length===1?' book':' books')+' for “'+q.trim()+'”':shown.length+' books. Tap one to take it off the shelf.';
+  $('n').textContent=outs?shown.filter(b=>b.out).length+' out with friends, '+shown.filter(b=>b.lost).length+' missing. Seen one? Tell BK.':q.trim()?shown.length+(shown.length===1?' book':' books')+' for “'+q.trim()+'”':shown.length+' books. Tap one to take it off the shelf.';
   press();
 }
 function open(b){
@@ -328,11 +345,11 @@ function open(b){
   $('tags').innerHTML=b.g.map(t=>`<button>${esc(t)}</button>`).join('');
   $('find').href='https://www.ebay.com/sch/267/i.html?_nkw='+encodeURIComponent(b.s+' '+b.a.replace(/^Edited by /,'').split(/ and | with /)[0]);
   const past=b.o.past||[],row=(k,v)=>`<p><b>${k}</b> ${esc(v)}</p>`;
-  $('slip').hidden=!b.out&&!past.length;
-  $('slip').innerHTML=(b.out?'<h3>Checked out</h3>'+(b.o.now?row('Now with',b.o.now):row('Now with','A mystery reader. If it’s you, tell BK!')):'<h3>Library card</h3>')+(past.length?row('Borrowed before by',past.join(', ')):'');
+  $('slip').hidden=!b.out&&!b.lost&&!past.length;
+  $('slip').innerHTML=(b.out?'<h3>Checked out</h3>'+(b.o.now?row('Now with',b.o.now):row('Now with','A mystery reader. If it’s you, tell BK!')):b.lost?'<h3>Missing</h3><p>BK had this one and lost track of it. If it’s on your shelf, tell him!</p>':'<h3>Library card</h3>')+(past.length?row('Borrowed before by',past.join(', ')):'');
   $('note').hidden=true;$('copy').textContent='Copy message';
-  $('ask').textContent=b.out?'Ask for it next':'Ask to borrow';
-  $('msg').value=b.out?`Hey BK, can I borrow “${b.t}” when it’s back?`:`Hey BK, can I borrow “${b.t}”?`;
+  $('ask').textContent=b.lost?'I have this':b.out?'Ask for it next':'Ask to borrow';
+  $('msg').value=b.lost?`Hey BK, I found your copy of “${b.t}”!`:b.out?`Hey BK, can I borrow “${b.t}” when it’s back?`:`Hey BK, can I borrow “${b.t}”?`;
   if(!$('card').open)$('card').showModal();
 }
 function look(s){fav=outs=false;q=s;$('q').value=s;draw()}
