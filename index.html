@@ -88,7 +88,7 @@ dialog::backdrop{background:#04161bcc}
 .act{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
 .act a{background:#1f4a55;color:#fff;text-decoration:none;font-weight:650;border-radius:23px;padding:11px 22px}
 .act button{min-height:44px;padding:0 4px;font-weight:650}
-@media(max-width:560px){#open{grid-template-columns:1fr}#cover{min-height:200px}#cover h2{font-size:30px}#page{border-radius:0 0 4px 4px;padding:22px}}
+@media(max-width:700px){#open{grid-template-columns:1fr}#cover{min-height:200px}#cover h2{font-size:30px}#page{border-radius:0 0 4px 4px;padding:22px}}
 dialog[open] #open{animation:o .28s ease-out}@keyframes o{from{transform:perspective(900px) rotateY(-38deg) scale(.8);opacity:0}}
 </style>
 <dialog id="card" aria-labelledby="ct"><div id="open"><div id="cover"><h2 id="ct"></h2><p id="ca"></p></div>
@@ -351,7 +351,7 @@ function open(b){
   $('find').href='https://www.ebay.com/sch/267/i.html?_nkw='+encodeURIComponent(b.s+' '+b.a.replace(/^Edited by /,'').split(/ and | with /)[0]);
   const past=b.o.past||[],row=(k,v)=>`<p><b>${k}</b> ${esc(v)}</p>`;
   $('slip').hidden=!b.out&&!b.lost&&!past.length;
-  $('slip').innerHTML=(b.out?'<h3>Checked out</h3>'+(b.o.now?row('Now with',b.o.now):row('Now with','A mystery reader. If it’s you, tell BK!')):b.lost?'<h3>Missing</h3><p>BK had this one and lost track of it. If it’s on your shelf, tell him!</p>':'<h3>Library card</h3>')+(past.length?row('Borrowed before by',past.join(', ')):'');
+  $('slip').innerHTML=(b.out?'<h3>Checked out</h3>'+(b.o.now?row('Now with',b.o.now):row('Now with','A mystery reader. If it’s you, tell BK!')):b.lost?'<h3>Missing</h3><p>BK had this one and lost track of it. If it’s on your shelf, tell him!</p>':'<h3>Library card</h3>')+(past.length?row('Borrowed before by',past.map(n=>n.replace(' ','\u00a0')).join(', ')):'');
   $('note').hidden=true;$('copy').textContent='Copy message';
   $('ask').textContent=b.lost?'I have this':b.out?'Ask for it next':'Ask to borrow';
   $('msg').value=b.lost?`Hey BK, I found your copy of “${b.t}”!`:b.out?`Hey BK, can I borrow “${b.t}” when it’s back?`:`Hey BK, can I borrow “${b.t}”?`;
